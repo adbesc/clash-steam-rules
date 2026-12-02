@@ -170,10 +170,3 @@ delete: []
 | steamconnecttest.com | 2.17.106.210 | 网络连通性检测 |
 | valvesoftware.com | 23.55.44.142 | Valve 服务端 |
 | valve.net | 无 apex A（兜底保留） | Valve 基础设施 |
-
-## 注意
-
-- **fake-ip**：本机 DNS 为 `enhanced-mode: fake-ip`，DIRECT 域名由内核用 nameserver 解析后直连，域名类规则不受影响。
-- **SDR（Steam Datagram Relay）** 走 UDP + IP，域名规则覆盖不到；联机若要整客户端直连，需另加 `PROCESS-NAME,steam.exe,DIRECT`（会把商店/社区一起直连，超出本规则集范围，默认不给）。
-- 客户端更新与云存档**故意不收录**。
-- 社区清单拉取与比对用的原始文件留在 `.community/`，便于下次比对。

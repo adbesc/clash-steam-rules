@@ -77,15 +77,15 @@
 ```javascript
 function main(config, profileName) {
   config["rule-providers"] = config["rule-providers"] || {};
-  config["rule-providers"]["SteamDL"] = {
+  config["rule-providers"]["steam-direct"] = {
     type: "http",
     format: "yaml",
     behavior: "domain",
     url: "https://raw.githubusercontent.com/adbesc/clash-steam-rules/main/steam-direct.yaml",
-    path: "./RuleSet/SteamDL.yaml",
+    path: "./RuleSet/steam-direct.yaml",
     interval: 86400,
   };
-  config["rules"] = ["RULE-SET,SteamDL,DIRECT", ...(config["rules"] || [])];
+  config["rules"] = ["RULE-SET,steam-direct,DIRECT", ...(config["rules"] || [])];
   return config;
 }
 ```

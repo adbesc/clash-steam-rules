@@ -72,52 +72,24 @@
 > mihomo 对 `type: file` 有路径限制，只能读内核 home 目录内的文件（否则报 `path is not subpath of home directory`）。放 Verge 的 `RuleSet/` 用 `./RuleSet/xxx.yaml` 最稳，不要写盘符绝对路径。
 > 想让下载/联机分别走不同策略，就用三张分文件各挂一条 RULE-SET。
 
-### 方式二：远程 URL 托管
+### 方式二：CVR 全局扩展脚本（对全部订阅生效）
 
-```yaml
-rule-providers:
-  steam-direct:
-    type: http
-    behavior: classical
-    url: https://raw.githubusercontent.com/<user>/<repo>/main/steam-direct.yaml
-    path: ./ruleset/steam-direct.yaml
-    interval: 86400
+```javascript
+function main(config, profileName) {
+  config["rule-providers"] = config["rule-providers"] || {};
+  config["rule-providers"]["SteamDL"] = {
+    type: "http",
+    format: "yaml",
+    behavior: "domain",
+    url: "https://raw.githubusercontent.com/adbesc/clash-steam-rules/main/steam-direct.yaml",
+    path: "./RuleSet/SteamDL.yaml",
+    interval: 86400,
+  };
+  config["rules"] = ["RULE-SET,SteamDL,DIRECT", ...(config["rules"] || [])];
+  return config;
+}
 ```
-
-### 方式三：不用 rule-provider（零依赖）
-
-把下面 24 行写进 **Rules override 的 `prepend`**（每条补 `,DIRECT`）：
-
-```yaml
-prepend:
-  - DOMAIN-SUFFIX,steamcontent.com,DIRECT
-  - DOMAIN-SUFFIX,steamserver.net,DIRECT
-  - DOMAIN-SUFFIX,steampipe.akamaized.net,DIRECT
-  - DOMAIN-SUFFIX,steampipe-partner.akamaized.net,DIRECT
-  - DOMAIN-SUFFIX,steampipe-kr.akamaized.net,DIRECT
-  - DOMAIN-SUFFIX,dl.steam.clngaa.com,DIRECT
-  - DOMAIN-SUFFIX,st.dl.eccdnx.com,DIRECT
-  - DOMAIN-SUFFIX,st.dl.bscstorage.net,DIRECT
-  - DOMAIN-SUFFIX,gstore.val.manlaxy.com,DIRECT
-  - DOMAIN-SUFFIX,lv.queniujq.cn,DIRECT
-  - DOMAIN-SUFFIX,xz.pphimalayanrt.com,DIRECT
-  - DOMAIN-SUFFIX,steamchina.com,DIRECT
-  - DOMAIN-SUFFIX,steam.cdn.on.net,DIRECT
-  - DOMAIN-SUFFIX,steam.cdn.orcon.net.nz,DIRECT
-  - DOMAIN-SUFFIX,steam.cdn.slingshot.co.nz,DIRECT
-  - DOMAIN-SUFFIX,steam.cdn.webra.ru,DIRECT
-  - DOMAIN-SUFFIX,edge.steam-dns.top.comcast.net,DIRECT
-  - DOMAIN,api.steampowered.com,DIRECT
-  - DOMAIN,login.steampowered.com,DIRECT
-  - DOMAIN-SUFFIX,steamgames.com,DIRECT
-  - DOMAIN-SUFFIX,steam-chat.com,DIRECT
-  - DOMAIN-SUFFIX,steamconnecttest.com,DIRECT
-  - DOMAIN-SUFFIX,valvesoftware.com,DIRECT
-  - DOMAIN-SUFFIX,valve.net,DIRECT
-append: []
-delete: []
-```
-
+> steam-direct.yaml改成想要的配置
 ## 校验（本机实测）
 
 ```powershell

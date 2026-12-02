@@ -72,7 +72,7 @@
 > mihomo 对 `type: file` 有路径限制，只能读内核 home 目录内的文件（否则报 `path is not subpath of home directory`）。放 Verge 的 `RuleSet/` 用 `./RuleSet/xxx.yaml` 最稳，不要写盘符绝对路径。
 > 想让下载/联机分别走不同策略，就用三张分文件各挂一条 RULE-SET。
 
-### 方式二：CVR 全局扩展脚本（对全部订阅生效）
+### 方式二：全局扩展脚本（对全部订阅生效）
 
 ```javascript
 function main(config, profileName) {

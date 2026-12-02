@@ -1,0 +1,15 @@
+# NAME: SteamNetwork · Steam 联机与客户端服务
+# BEHAVIOR: classical
+# 用途: 仅联机匹配、好友聊天中继、登录与客户端 API
+# 不含: 商店、社区、视频/直播、客户端更新、创意工坊、云存档
+# 兼容: mihomo v1.19.x（Clash Verge Rev 内核）；已通过 mihomo -t 校验
+# 依据: 2026-12-02 公共 DNS 实测 + 对齐社区最新清单（blackmatrix7 2026-10-24 / v2fly / MetaCubeX）
+# TOTAL: 7
+payload:
+  - DOMAIN,api.steampowered.com         # 客户端 API：登录态、好友、匹配票据、成就上报
+  - DOMAIN,login.steampowered.com       # 客户端登录与令牌刷新
+  - DOMAIN-SUFFIX,steamgames.com        # Valve 游戏服务器 / 对局匹配后端
+  - DOMAIN-SUFFIX,steam-chat.com        # 好友聊天与语音的 P2P 中继
+  - DOMAIN-SUFFIX,steamconnecttest.com  # 客户端网络连通性检测（社区收录，实测存活）
+  - DOMAIN-SUFFIX,valvesoftware.com     # Valve 服务端（游戏后端、统计）
+  - DOMAIN-SUFFIX,valve.net             # Valve 基础设施域名（SDR 实际以 IP 为主，留作兜底）

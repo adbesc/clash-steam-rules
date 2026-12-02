@@ -1,0 +1,13 @@
+# NAME: SteamUpdate · Steam 游戏更新通道
+# BEHAVIOR: classical
+# 用途: 仅游戏补丁 / DLC 分发通道（与下载同源，域名层无法再细分）
+# 不含: 商店、社区、视频/直播、客户端更新、创意工坊、云存档
+# 兼容: mihomo v1.19.x（Clash Verge Rev 内核）；已通过 mihomo -t 校验
+# 依据: 2026-12-02 公共 DNS 实测 + 对齐社区最新清单（blackmatrix7 2026-10-24 / v2fly / MetaCubeX）
+# TOTAL: 5
+payload:
+  - DOMAIN-SUFFIX,steamcontent.com                 # 游戏补丁 / DLC 与下载同源
+  - DOMAIN-SUFFIX,steamserver.net                  # 更新调度 / 内容服务器
+  - DOMAIN-SUFFIX,steampipe.akamaized.net          # SteamPipe 更新通道
+  - DOMAIN-SUFFIX,steampipe-partner.akamaized.net  # SteamPipe 合作节点
+  - DOMAIN-SUFFIX,steamchina.com                   # 蒸汽平台游戏更新
